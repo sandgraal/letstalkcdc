@@ -1,5 +1,5 @@
 project_name: "Lets Talk CDC – Change Feed Playground"
-repository_url: "https://github.com/sandgraal/Lets-Talk-CDC-Change-Feed-Playground"
+repository_url: "https://github.com/sandgraal/letstalkcdc/tree/main/playground"
 project_summary: >
   A zero-dependency CDC simulator and comparator that emits Debezium-style change events
   so teams can demonstrate polling, trigger, and log-based capture patterns side by side.

@@ -6,6 +6,8 @@
 
 This brief is the entry point for a team of agents. Read it first — especially §0 (Scope & boundaries), which exists to stop this repo from duplicating its sibling.
 
+> **2026-12: one repository now.** The standalone `Lets-Talk-CDC-Change-Feed-Playground` repo is archived; the simulator lives in `playground/` of `letstalkcdc`. Where this brief says "this repo" read "the `playground/` app", and "sibling repo" means the rest of `letstalkcdc`. The scope split in §0 still holds.
+
 > **2026-10: Appwrite references are historical.** Persistence and realtime now run on Supabase; see [`supabase-setup.md`](./supabase-setup.md). The W1 items that name Appwrite are marked obsolete below.
 
 ---
@@ -17,7 +19,7 @@ There are **two sibling repos** in this CDC family. They must not duplicate each
 | Repo | Role | Owns |
 | --- | --- | --- |
 | **`letstalkcdc/`** (Eleventy site → `https://sandgraal.github.io/letstalkcdc/`) | **The education hub** | "What is CDC?", concepts, beginner on-ramp, learning paths, glossary, vendor-agnostic explanations + stack mappings (Debezium/Kafka/Matillion/Snowflake…), written labs, a getting-started Docker sandbox |
-| **`Lets-Talk-CDC-Change-Feed-Playground/`** (this repo) | **The interactive simulator** | The in-browser method comparator + change feed playground, and the *failure-aware* Docker reference pipeline (`scenarios/01-canonical-reference/`) |
+| **`letstalkcdc/playground/`** (this app; formerly the `Lets-Talk-CDC-Change-Feed-Playground` repo) | **The interactive simulator** | The in-browser method comparator + change feed playground, and the *failure-aware* Docker reference pipeline (`scenarios/01-canonical-reference/`) |
 
 **This repo is a standalone tool that is lightly self-explanatory.** It carries only the *minimum* context a user needs to operate the simulator, and **defers all deep teaching to `letstalkcdc` via links** rather than re-authoring it.
 

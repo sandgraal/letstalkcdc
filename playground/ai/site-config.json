@@ -2,7 +2,7 @@
   "project_name": "Lets Talk CDC – Change Feed Playground",
   "headline": "Change data capture simulator and comparator for Debezium-style pipelines.",
   "links": {
-    "repository": "https://github.com/sandgraal/Lets-Talk-CDC-Change-Feed-Playground",
+    "repository": "https://github.com/sandgraal/letstalkcdc/tree/main/playground",
     "documentation": [
       { "label": "README", "href": "README.md" },
       { "label": "Development Playbook", "href": "docs/development.md" },
