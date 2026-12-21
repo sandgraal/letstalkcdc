@@ -1,4 +1,4 @@
-//#region sim/core/EventBus.ts
+// sim/core/EventBus.ts
 var e = class {
 	constructor() {
 		this.handlers = /* @__PURE__ */ new Set();
@@ -216,8 +216,7 @@ var e = class {
 function i() {
 	return Math.random().toString(36).slice(2);
 }
-//#endregion
-//#region sim/engines/LogEngine.ts
+// sim/engines/LogEngine.ts
 var a = class extends t {
 	constructor(...e) {
 		super(...e), this.name = "log", this.table = /* @__PURE__ */ new Map(), this.wal = [], this.lsn = 0, this.fetchIntervalMs = 100, this.lastFetch = 0, this.walByOp = /* @__PURE__ */ new Map();
@@ -439,7 +438,7 @@ function f(e, t) {
 	};
 }
 function p(e) {
-	let t = [], n = [...e].sort((e, t) => e.actual.index - t.actual.index), r = -Infinity;
+	let t = [], n = [...e].sort((e, t) => e.actual.index - t.actual.index), r = -1e400;
 	for (let e of n) e.expected.index < r ? t.push({
 		type: "ordering",
 		op: e.expected.op,
@@ -495,8 +494,7 @@ function h(e, t, n) {
 function g(e, t) {
 	return t.map((t) => h(t.method, e, t.events));
 }
-//#endregion
-//#region sim/bundle.ts
+// sim/bundle.ts
 var _ = {
 	EventBus: e,
 	PollingEngine: n,
@@ -507,5 +505,4 @@ var _ = {
 	diffAllLanes: g
 };
 typeof window < "u" && (window.__LetstalkCdcSimulatorBundle = _);
-//#endregion
 export { e as EventBus, a as LogEngine, n as PollingEngine, o as ScenarioRunner, r as TriggerEngine, _ as default, g as diffAllLanes, h as diffLane };
