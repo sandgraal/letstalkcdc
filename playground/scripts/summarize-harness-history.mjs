@@ -2,10 +2,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import AdmZip from "adm-zip";
+import zlib from "node:zlib";
 
 const OWNER = process.env.GITHUB_OWNER || "sandgraal";
-const REPO = process.env.GITHUB_REPO || "Lets-Talk-CDC-Change-Feed-Playground";
+const REPO = process.env.GITHUB_REPO || "letstalkcdc";
+const WORKFLOW = process.env.HARNESS_WORKFLOW || "playground-harness-nightly.yml";
 const TOKEN = process.env.GITHUB_TOKEN;
 const LIMIT = Number(process.env.HARNESS_HISTORY_LIMIT ?? process.argv[2] ?? 5);
 const OUTPUT = process.env.HARNESS_HISTORY_OUTPUT || path.resolve("reports/harness-history.md");
@@ -41,9 +42,9 @@ async function gh(pathname, options = {}) {
 }
 
 async function getWorkflowId() {
-  const data = await gh(`/repos/${OWNER}/${REPO}/actions/workflows/harness-nightly.yml`);
+  const data = await gh(`/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}`);
   if (!data?.id) {
-    throw new Error("Unable to resolve workflow id for harness-nightly.yml");
+    throw new Error(`Unable to resolve workflow id for ${WORKFLOW}`);
   }
   return data.id;
 }
@@ -178,13 +179,49 @@ async function downloadArtifact(artifactId) {
     raw: true,
   });
   const buffer = Buffer.from(await res.arrayBuffer());
-  const zip = new AdmZip(buffer);
-  const entry = zip.getEntries().find(e => e.entryName.endsWith(".json"));
-  if (!entry) {
+  const data = readFirstJsonFromZip(buffer);
+  if (!data) {
     throw new Error("JSON report not found inside artifact zip");
   }
-  const json = JSON.parse(entry.getData().toString("utf8"));
-  return json;
+  return JSON.parse(data.toString("utf8"));
+}
+
+// Minimal ZIP reader (central directory + stored/deflate entries), enough for
+// GitHub Actions artifacts. Avoids a runtime dependency for one script.
+function readFirstJsonFromZip(buffer) {
+  const EOCD_SIG = 0x06054b50;
+  const CEN_SIG = 0x02014b50;
+  const LOC_SIG = 0x04034b50;
+  let eocd = -1;
+  for (let i = buffer.length - 22; i >= Math.max(0, buffer.length - 22 - 0xffff); i--) {
+    if (buffer.readUInt32LE(i) === EOCD_SIG) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) throw new Error("Not a ZIP archive (no end-of-central-directory record)");
+  const entries = buffer.readUInt16LE(eocd + 10);
+  let offset = buffer.readUInt32LE(eocd + 16);
+  for (let n = 0; n < entries; n++) {
+    if (buffer.readUInt32LE(offset) !== CEN_SIG) throw new Error("Corrupt ZIP central directory");
+    const method = buffer.readUInt16LE(offset + 10);
+    const compressedSize = buffer.readUInt32LE(offset + 20);
+    const nameLen = buffer.readUInt16LE(offset + 28);
+    const extraLen = buffer.readUInt16LE(offset + 30);
+    const commentLen = buffer.readUInt16LE(offset + 32);
+    const localOffset = buffer.readUInt32LE(offset + 42);
+    const name = buffer.toString("utf8", offset + 46, offset + 46 + nameLen);
+    offset += 46 + nameLen + extraLen + commentLen;
+    if (!name.endsWith(".json")) continue;
+    if (buffer.readUInt32LE(localOffset) !== LOC_SIG) throw new Error("Corrupt ZIP local header");
+    const start =
+      localOffset + 30 + buffer.readUInt16LE(localOffset + 26) + buffer.readUInt16LE(localOffset + 28);
+    const raw = buffer.subarray(start, start + compressedSize);
+    if (method === 0) return raw;
+    if (method === 8) return zlib.inflateRawSync(raw);
+    throw new Error(`Unsupported ZIP compression method ${method} for ${name}`);
+  }
+  return null;
 }
 
 async function main() {

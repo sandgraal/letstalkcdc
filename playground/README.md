@@ -1,6 +1,8 @@
 # Lets Talk CDC – Change Feed Playground
 
-[![Harness Nightly](https://github.com/sandgraal/Lets-Talk-CDC-Change-Feed-Playground/actions/workflows/harness-nightly.yml/badge.svg)](https://github.com/sandgraal/Lets-Talk-CDC-Change-Feed-Playground/actions/workflows/harness-nightly.yml)
+[![Playground Harness Nightly](https://github.com/sandgraal/letstalkcdc/actions/workflows/playground-harness-nightly.yml/badge.svg)](https://github.com/sandgraal/letstalkcdc/actions/workflows/playground-harness-nightly.yml)
+
+This app lives in `playground/` of [sandgraal/letstalkcdc](https://github.com/sandgraal/letstalkcdc) and is published at <https://sandgraal.github.io/letstalkcdc/playground/>. The former standalone repository, `sandgraal/Lets-Talk-CDC-Change-Feed-Playground`, is archived; its commit history is grafted into this repository (see `docs/HOSTING.md`).
 
 A zero-dependency web app that simulates CDC operations and emits Debezium-style events.
 

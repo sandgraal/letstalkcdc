@@ -81,8 +81,12 @@ the parser reaches the tag, so it is the first tag after `charset`.
 
 ### Change Feed Playground (`/playground/`)
 
-The interactive Change Feed Playground lives in `playground/` (imported with its
-history from `sandgraal/Lets-Talk-CDC-Change-Feed-Playground`) and has its own
+The interactive Change Feed Playground lives in `playground/` (imported from
+the now-archived `sandgraal/Lets-Talk-CDC-Change-Feed-Playground`; its 785
+commits up to `aef73b9` are joined to this repository's history by the merge
+commit "chore(playground): graft the standalone playground's git history".
+Those old commits use root-level paths, so drop the prefix to read them:
+`git log aef73b9 -- assets/app.js`) and has its own
 toolchain (Vite 8, React, TypeScript). It is a static app whose bundles in
 `playground/assets/generated/` are committed, so `scripts/publish-playground.sh`
 copies `index.html` (with the `__SITE_URL__` placeholder in its `<head>` filled
