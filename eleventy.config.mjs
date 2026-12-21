@@ -136,6 +136,11 @@ export default function (eleventyConfig) {
   // sitemap and search index. Must never be removed; see docs/HOSTING.md.
   eleventyConfig.ignores.add("src/static/google*.html");
 
+  // Sovereign Hub OAuth consent pages (home/terms and privacy for the owner's
+  // personal Google Drive app): served verbatim at /sovereign-hub/, never
+  // rendered as site pages, kept out of the sitemap and search (noindex).
+  eleventyConfig.ignores.add("src/static/sovereign-hub/**");
+
   // ---- Vite asset filters --------------------------------------------------
 
   // See `lib/render-head-extra.mjs` for the supported expression set and
