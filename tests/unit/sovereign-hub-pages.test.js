@@ -20,7 +20,7 @@ describe("sovereign-hub consent pages", () => {
         path.join(ROOT, "src/static/sovereign-hub", name),
         "utf8",
       );
-      expect(html).toContain('<meta name="robots" content="noindex">');
+      expect(html).toMatch(/<meta name="robots" content="noindex"\s*\/?>/);
     });
   }
 
