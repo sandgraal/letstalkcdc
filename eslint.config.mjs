@@ -39,6 +39,7 @@ export default [
       "*.cjs",
       "*.js",
       "lib/**/*.mjs",
+      "bench/**/*.mjs",
       "scripts/**/*.{js,mjs}",
       ".claude/hooks/**/*.mjs",
       "src/_data/**/*.mjs",
