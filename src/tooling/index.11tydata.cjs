@@ -1,6 +1,6 @@
 module.exports = {
   datePublished: "2026-02-06",
-  dateModified: "2026-10-09",
+  dateModified: "2027-01-02",
   seriesKey: "tooling",
   heroConfig: {
     title: "CDC Tool Profiles: What Each One Does",
