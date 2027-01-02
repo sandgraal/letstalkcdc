@@ -101,6 +101,32 @@ scripts:
             (schema registry integration, snapshots, etc.).
           </li>
         </ul>
+
+        <h3 id="olake-go">OLake Go (databases to Apache Iceberg)</h3>
+        <p>
+          OLake Go is an open source EL (extract and load) tool that
+          replicates data from operational databases into open lakehouse
+          storage, as Apache Iceberg tables or Parquet files. Its CDC is
+          log-based for PostgreSQL, MySQL, MongoDB, and SQL Server
+          (<a href="https://olake.io/docs/" rel="noopener">documentation</a>).
+        </p>
+        <ul>
+          <li>
+            <strong>Pros:</strong> Apache 2.0 license; runs the first snapshot
+            and then change capture in one tool; syncs are stateful and resume
+            from the last checkpoint.
+          </li>
+          <li>
+            <strong>Cons:</strong> Self-hosted, so you run it yourself. CDC
+            runs as a scheduled job, so freshness depends on how often it
+            runs. Oracle and Db2 load by full refresh or incremental only, not
+            CDC.
+          </li>
+          <li>
+            <strong>Best for:</strong> Teams that want database changes in
+            Iceberg tables on storage they choose.
+          </li>
+        </ul>
         <h2 id="managed-cloud">
           Fully Managed Cloud Services: Simplicity and Integration
         </h2>
